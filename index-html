@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EasyTTS Online - Free Text to Speech</title>
+  <style>
+    body { font-family: Arial; background:#f0f0f0; padding:20px; text-align:center; }
+    .container { max-width:600px; margin:auto; background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    textarea { width:100%; height:150px; font-size:16px; padding:10px; margin-top:10px; }
+    button { padding:10px 20px; margin-top:10px; font-size:16px; cursor:pointer; }
+    select { padding:8px; margin-top:10px; width:100%; }
+    h1 { color:#333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>EasyTTS Online</h1>
+    <p>Type your text below and click Speak</p>
+    <textarea id="text" placeholder="Type your text here..."></textarea>
+    <select id="voices"></select>
+    <br>
+    <button onclick="speak()">Speak</button>
+
+    <!-- AdSense Placeholder -->
+    <div style="margin-top:20px;">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-XXXXXXXXXXXX" 
+           data-ad-slot="XXXXXXXXXX" 
+           data-ad-format="auto"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+  </div>
+
+  <script>
+    const voiceList = document.getElementById('voices');
+    const tts = window.speechSynthesis;
+
+    function loadVoices(){
+      let voices = tts.getVoices();
+      voiceList.innerHTML = '';
+      voices.forEach(voice => {
+        let option = document.createElement('option');
+        option.textContent = voice.name + " (" + voice.lang + ")";
+        option.value = voice.name;
+        voiceList.appendChild(option);
+      });
+    }
+
+    loadVoices();
+    speechSynthesis.onvoiceschanged = loadVoices;
+
+    function speak(){
+      const text = document.getElementById('text').value;
+      if(!text) return alert("Please type something!");
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.voice = tts.getVoices().filter(v => v.name === voiceList.value)[0];
+      tts.speak(utterance);
+    }
+  </script>
+</body>
+</html>
